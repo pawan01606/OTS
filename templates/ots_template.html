@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: DejaVu Sans, Arial, sans-serif; font-size:12px; }
+    .header { text-align:center; margin-bottom:8px; }
+    .section { margin-bottom:6px; }
+    table { width:100%; border-collapse: collapse; }
+    td, th { padding:4px; vertical-align: top; }
+    .box { border:1px solid #333; padding:6px; }
+    .small { font-size:11px; color:#333; }
+    .right { text-align:right; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>PROFORMA FOR COMPROMISE PROPOSALS (Annex-II)</h3>
+    <div class="small">BRANCH: {{ data.get('branch','') }} &nbsp;&nbsp; REGION: {{ data.get('region','') }}</div>
+    <hr>
+  </div>
+
+  <div class="section">
+    <strong>RE: COMPROMISE PROPOSAL – A/C NO.</strong> {{ data.get('account_no','') }}<br>
+    <strong>Name:</strong> {{ data.get('customer_name','') }}
+  </div>
+
+  <div class="section box">
+    <table>
+      <tr>
+        <td><strong>Outstanding Principal (₹)</strong></td>
+        <td class="right">{{ "{:,.2f}".format(data.get('outstanding_principal',0.0)) }}</td>
+      </tr>
+      <tr>
+        <td><strong>Accrued Interest (₹)</strong></td>
+        <td class="right">{{ "{:,.2f}".format(data.get('accrued_interest',0.0)) }}</td>
+      </tr>
+      <tr>
+        <td><strong>Legal / Other Charges (₹)</strong></td>
+        <td class="right">{{ "{:,.2f}".format(data.get('legal_charges',0.0)) }}</td>
+      </tr>
+      <tr>
+        <td><strong>Total Notional Dues (₹)</strong></td>
+        <td class="right">{{ "{:,.2f}".format(data.get('total_notional',0.0)) }}</td>
+      </tr>
+      <tr>
+        <td><strong>Settlement %</strong></td>
+        <td class="right">{{ "{:.2f}%".format(data.get('settlement_percent',0.0)) }}</td>
+      </tr>
+      <tr>
+        <td><strong>Settlement Amount (₹)</strong></td>
+        <td class="right">{{ "{:,.2f}".format(data.get('settlement_amount',0.0)) }}</td>
+      </tr>
+      <tr>
+        <td><strong>Discount / Sacrifice (₹)</strong></td>
+        <td class="right">{{ "{:,.2f}".format(data.get('discount_amount',0.0)) }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <strong>Terms / Justification:</strong>
+    <div class="box" style="min-height:60px;">{{ data.get('justification','-') }}</div>
+  </div>
+
+  <div class="section small">
+    Generated at: {{ data.get('generated_at','') }}<br>
+    Prepared by: {{ data.get('branch','') }}
+  </div>
+
+  <div style="position: fixed; bottom: 30px; width: 100%;">
+    <table>
+      <tr>
+        <td style="width:50%;">&nbsp;</td>
+        <td style="width:50%; text-align:center;">
+          <div style="border-top:1px solid #333; width:70%; margin:0 auto; padding-top:3px;">Branch Head Signature</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>
